@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact Form</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #6a11cb, #2575fc);
+      color: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+      padding: 40px;
+      width: 80%;
+      max-width: 1000px;
+    }
+
+    .title-section {
+      flex: 1;
+      padding: 20px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .title-section h1 {
+      font-size: 40px;
+      margin-bottom: 10px;
+    }
+
+    .title-section p {
+      font-size: 18px;
+      line-height: 1.5;
+    }
+
+    .form-section {
+      flex: 1;
+      padding: 20px;
+      background: #fff;
+      color: #333;
+      border-radius: 8px;
+    }
+
+    .form-section input,
+    .form-section textarea {
+      width: 95%;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+      margin-bottom: 15px;
+    }
+
+    .form-section button {
+      width: 100%;
+      padding: 12px;
+      background: #2575fc;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .form-section button:hover {
+      background: #6a11cb;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <!-- Title Section -->
+    <div class="title-section">
+      <h1>Node.js Contact Form</h1>
+      <h2>Get in Touch</h2>
+      <p>
+        Have questions, feedback, or ideas? <br>
+        Fill out the form and we’ll get back to you soon!
+      </p>
+    </div>
+
+    <!-- Contact Form Section -->
+    <div class="form-section">
+      <form id="contactForm">
+        <input type="text" name="firstName" placeholder="Your First Name" required />
+        <input type="text" name="lastName" placeholder="Your Last Name" required />
+        <input type="email" name="email" placeholder="Your Email" required />
+        <input type="date" name="date" placeholder="Enter your DOB" required />
+        <input type="text" name="password" placeholder="Enter a strong password" required/>
+        <input type="text" name="password" placeholder="Confirm password" required/>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Submit</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("contactForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const formData = {
+        name: e.target.firstName.value + " " + e.target.lastName.value,
+        email: e.target.email.value,
+        password: e.target.password.value,
+        date: e.target.date.value,
+        message: e.target.message.value,
+      };
+
+      try {
+        const res = await fetch("http://localhost:5000/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        });
+
+        const data = await res.json();
+        alert(data.msg);
+
+        e.target.reset(); // Clear form after submission
+      } catch (error) {
+        alert("❌ Failed to send submission. Try again!");
+        console.error(error);
+      }
+    });
+  </script>
+
+</body>
+</html>
